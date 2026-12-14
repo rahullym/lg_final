@@ -15,14 +15,14 @@ import {
 
 const stedSlides = [
   {
-    image: "/images/sted-atc-certificate.jpg",
-    pdf: "/documents/sted-atc-course-approval.pdf",
+    image: "/images/sted-atc-certificate-1432-ekm-26.jpg",
+    pdf: "/documents/sted-atc-course-approval-2026-27.pdf",
     title: "Authorised Training Partner",
     caption: "ATC Code 1432/EKM/26 · valid until April 30, 2027",
   },
   {
-    image: "/images/sted-course-approval.jpg",
-    pdf: "/documents/sted-atc-course-approval.pdf",
+    image: "/images/sted-course-approval-1432-ekm-26.jpg",
+    pdf: "/documents/sted-atc-course-approval-2026-27.pdf",
     title: "Course Approval Certificate",
     caption: "Six approved courses · REGULAR/OFFLINE mode",
   },
@@ -219,7 +219,7 @@ export default function CertificationContent() {
                   <div className="flex flex-col gap-3">
                     <a
                       id="cert-sted-atc-approval-doc"
-                      href="/documents/sted-atc-course-approval.pdf"
+                      href="/documents/sted-atc-course-approval-2026-27.pdf"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center gap-3 p-3 bg-white border border-slate-200 rounded-xl hover:border-blue-300 hover:bg-blue-50/50 hover:shadow-sm transition-all group"
