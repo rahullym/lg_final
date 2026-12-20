@@ -1,0 +1,16 @@
+// AWS Amplify Hosting build for logisticsgurukul.com (test address only for now; the live site is still on Vercel).
+// Variables are set in the Amplify app: PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_ANON_KEY, PUBLIC_SUPABASE_BUCKET,
+// PUBLIC_WEB3FORMS_ACCESS_KEY (all read at build time). SUPABASE_SERVICE_ROLE_KEY (secret) is optional: no code uses it yet.
+// AMPLIFY_NOINDEX=1 on the preview environment keeps the *.amplify.app copy out of search engines.
+{
+  "name": "logisticsgurukul",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  "deploy": {
+    "install": "npm ci",
+    "build": "npm run build:amplify",
+    "output_directory": ".amplify"
+  }
+}

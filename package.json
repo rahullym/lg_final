@@ -5,12 +5,14 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "astro": "astro"
+    "astro": "astro",
+    "build:amplify": "DEPLOY_TARGET=amplify astro build && node scripts/amplify-postbuild.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^4.4.2",
     "@astrojs/sitemap": "^3.7.0",
     "@astrojs/vercel": "^8.2.11",
+    "@aws-amplifygen3/adapter-astro": "^1.0.1",
     "@heroicons/react": "^2.2.0",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.5.0",

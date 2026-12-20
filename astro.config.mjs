@@ -5,6 +5,11 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@astrojs/react';
 
 import vercel from '@astrojs/vercel';
+import amplify from '@aws-amplifygen3/adapter-astro';
+
+// Hosting: Vercel by default (the live site). `npm run build:amplify` (DEPLOY_TARGET=amplify)
+// builds for AWS Amplify Hosting; scripts/amplify-postbuild.mjs then finishes .amplify/.
+const onAmplify = process.env.DEPLOY_TARGET === 'amplify';
 
 export default defineConfig({
   site: 'https://www.logisticsgurukul.com',
@@ -18,7 +23,10 @@ export default defineConfig({
   },
 
   vite: {
-    plugins: [tailwindcss()]
+    plugins: [tailwindcss()],
+    // Amplify's build machine allows only 1024 open files; Rollup's default of 1000 parallel
+    // file reads (the lucide-react / heroicons barrels) runs out of them (EMFILE).
+    ...(onAmplify && { build: { rollupOptions: { maxParallelFileOps: 100 } } }),
   },
 
   integrations: [
@@ -26,5 +34,5 @@ export default defineConfig({
     sitemap(),
   ],
 
-  adapter: vercel(),
+  adapter: onAmplify ? amplify() : vercel(),
 });

@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { supabase } from '../../../lib/supabase';
+import { clientIp } from '../../../lib/client-ip';
 
 export const prerender = false;
 
@@ -8,7 +9,8 @@ const MAX_NAME = 120;
 const MAX_EMAIL = 200;
 const MAX_WEBSITE = 300;
 
-export const POST: APIRoute = async ({ request, redirect, clientAddress }) => {
+export const POST: APIRoute = async (ctx) => {
+  const { request, redirect } = ctx;
   const form = await request.formData().catch(() => null);
   if (!form) return back(redirect, '/blog', 'Invalid submission');
 
@@ -45,7 +47,7 @@ export const POST: APIRoute = async ({ request, redirect, clientAddress }) => {
   if (!post) return back(redirect, '/blog', 'That post no longer exists');
 
   // Hash the IP for crude rate-tracking without storing the raw address.
-  const ip = clientAddress ?? '';
+  const ip = clientIp(ctx);
   const ip_hash = ip
     ? Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip))))
         .slice(0, 8)
